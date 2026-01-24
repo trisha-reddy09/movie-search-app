@@ -37,9 +37,9 @@ async function fetchMovies(movieName) {
     const data = await response.json();
 
     if (data.Response === "False") {
-      resultsSection.innerHTML = "<p>No movies found</p>";
-      searchButton.disabled = false;
-      searchButton.innerText = "Search";
+      resultsSection.innerHTML = `
+        <p style="text-align:center;">😢 No movies found</p>
+      `;
       return;
     }
 
@@ -47,6 +47,8 @@ async function fetchMovies(movieName) {
   } catch (error) {
     resultsSection.innerHTML = "<p>Something went wrong</p>";
     console.error(error);
+  } finally {
+    // Reset button ALWAYS (success or error)
     searchButton.disabled = false;
     searchButton.innerText = "Search";
   }
@@ -60,19 +62,18 @@ function displayMovies(movies) {
     movieCard.classList.add("movie-card");
 
     movieCard.innerHTML = `
-      <img src="${
-        movie.Poster !== "N/A"
-          ? movie.Poster
-          : "https://via.placeholder.com/300x450?text=No+Image"
-      }" alt="${movie.Title}">
+      <img 
+        src="${
+          movie.Poster !== "N/A"
+            ? movie.Poster
+            : "https://via.placeholder.com/300x450?text=No+Image"
+        }" 
+        alt="${movie.Title}"
+      >
       <h3>${movie.Title}</h3>
       <p>${movie.Year}</p>
     `;
 
     resultsSection.appendChild(movieCard);
   });
-
-  // Reset button after rendering
-  searchButton.disabled = false;
-  searchButton.innerText = "Search";
 }
